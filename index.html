@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MORTAL HUD</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ONBOARDING MODAL -->
+  <div id="modal-overlay">
+    <div id="modal">
+      <div id="modal-header">INITIALIZE USER PROFILE</div>
+      <div id="modal-body">
+        <label for="input-name">DESIGNATION</label>
+        <input type="text" id="input-name" placeholder="YOUR NAME" autocomplete="off" />
+
+        <label for="input-dob">DATE OF BIRTH</label>
+        <input type="date" id="input-dob" />
+
+        <button id="modal-submit">CONFIRM &amp; BEGIN</button>
+        <div id="modal-error"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN HUD -->
+  <div id="hud">
+
+    <header id="hud-header">
+      <div id="hud-title">MORTAL HUD</div>
+      <div id="hud-user"></div>
+      <button id="reset-btn">RESET</button>
+    </header>
+
+    <section id="countdown-section">
+      <div class="section-label">TIME REMAINING UNTIL EXPIRY [ 85 YEAR LIMIT ]</div>
+      <div id="countdown">
+        <div class="time-block">
+          <div class="time-value" id="cd-days">000</div>
+          <div class="time-label">DAYS</div>
+        </div>
+        <div class="time-sep">:</div>
+        <div class="time-block">
+          <div class="time-value" id="cd-hours">00</div>
+          <div class="time-label">HOURS</div>
+        </div>
+        <div class="time-sep">:</div>
+        <div class="time-block">
+          <div class="time-value" id="cd-minutes">00</div>
+          <div class="time-label">MINUTES</div>
+        </div>
+        <div class="time-sep">:</div>
+        <div class="time-block">
+          <div class="time-value" id="cd-seconds">00</div>
+          <div class="time-label">SECONDS</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="stats-section">
+      <div class="stat-item">
+        <span class="stat-label">DAYS ELAPSED</span>
+        <span class="stat-value" id="stat-elapsed">—</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-item">
+        <span class="stat-label">DAYS REMAINING</span>
+        <span class="stat-value" id="stat-remaining">—</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-item">
+        <span class="stat-label">LIFE CONSUMED</span>
+        <span class="stat-value" id="stat-percent">—</span>
+      </div>
+    </section>
+
+    <section id="grid-section">
+      <div class="section-label">LIFE GRID — EACH SQUARE = 1 DAY [ <span id="grid-total">0</span> TOTAL ]</div>
+      <div id="grid-legend">
+        <span class="legend-item"><span class="legend-box elapsed"></span> ELAPSED</span>
+        <span class="legend-item"><span class="legend-box remaining"></span> REMAINING</span>
+      </div>
+      <canvas id="life-grid"></canvas>
+    </section>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
